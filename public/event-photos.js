@@ -4,55 +4,55 @@
  const photos=[
   {
     "file": "dsc01419",
-    "alt": "무대 위 연사의 뒤로 행사 참석자들이 객석을 가득 채운 모습"
+    "alt": "A speaker on stage in front of a full audience"
   },
   {
     "file": "dsc01945",
-    "alt": "테이블에 둘러앉아 세션에 참여하는 행사 참석자들"
+    "alt": "Attendees seated around tables during a session"
   },
   {
     "file": "dsc03078",
-    "alt": "무대 위 두 연사가 대화를 나누는 패널 세션"
+    "alt": "Two speakers in conversation during a panel on stage"
   },
   {
     "file": "dsc03374",
-    "alt": "야외 행사장에 모여 이야기를 나누는 참석자들"
+    "alt": "Attendees talking together at an outdoor venue"
   },
   {
     "file": "dsc03644",
-    "alt": "무대 뒤에서 바라본 패널 연사들과 객석의 모습"
+    "alt": "Panel speakers and the audience seen from behind the stage"
   },
   {
     "file": "ukf-summit-2025-11",
-    "alt": "객석을 배경으로 무대 위에서 함께 기념사진을 남기는 참석자들"
+    "alt": "Attendees posing for a photo on stage with the audience behind them"
   },
   {
     "file": "dsc01974-copy",
-    "alt": "극장 무대 위에 모여 단체사진을 촬영한 행사 참석자들"
+    "alt": "A group photo of attendees on a theater stage"
   },
   {
     "file": "dsc03163",
-    "alt": "세 명의 패널 연사가 무대에서 이야기를 나누는 모습"
+    "alt": "Three panel speakers talking on stage"
   },
   {
     "file": "dsc03298",
-    "alt": "실내 행사장의 테이블에 앉아 세션에 집중하는 참석자들"
+    "alt": "Attendees at tables following a session indoors"
   },
   {
     "file": "dsc03577",
-    "alt": "네 명의 연사가 함께하는 무대 위 패널 토론"
+    "alt": "A four-person panel discussion on stage"
   },
   {
     "file": "dsc03642",
-    "alt": "행사장 측면에서 바라본 패널 토론과 객석"
+    "alt": "A panel discussion and audience seen from the side of the room"
   },
   {
     "file": "ukf-summit-2025-07",
-    "alt": "밝은 실내 행사장에서 서서 대화를 나누는 참석자들"
+    "alt": "Attendees standing and talking in a bright indoor venue"
   },
   {
     "file": "ukf-summit-2025-09",
-    "alt": "어두운 무대 위에서 마이크를 들고 발표하는 연사"
+    "alt": "A speaker presenting with a microphone on a dark stage"
   }
 ];
  const track=document.getElementById('event-photo-track'),carousel=viewport.closest('.photo-carousel');
@@ -80,7 +80,7 @@
  function show(index){largeCurrent=(index+photos.length)%photos.length;const photo=photos[largeCurrent];image.src=asset(photo,1800);image.alt=photo.alt;counter.textContent=`${String(largeCurrent+1).padStart(2,'0')} / ${photos.length}`;}
  function open(index,trigger){opener=trigger;stop();show(index);previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();}
  const slides=photos.map((photo,index)=>{
-  const slide=document.createElement('button');slide.type='button';slide.className='photo-slide';slide.setAttribute('aria-label',`${photo.alt} — ${index+1} / ${photos.length}, 사진 크게 보기`);slide.setAttribute('aria-haspopup','dialog');slide.setAttribute('aria-controls','photo-dialog');
+  const slide=document.createElement('button');slide.type='button';slide.className='photo-slide';slide.setAttribute('aria-label',`${photo.alt} — ${index+1} / ${photos.length}, view larger`);slide.setAttribute('aria-haspopup','dialog');slide.setAttribute('aria-controls','photo-dialog');
   const img=document.createElement('img');img.src=asset(photo,720);img.srcset=`${asset(photo,720)} 720w, ${asset(photo,1800)} 1800w`;img.sizes='(max-width:560px) 82vw, (max-width:1000px) 45vw, 33vw';img.alt=photo.alt;img.loading='lazy';img.decoding='async';img.width=720;img.height=480;
   slide.append(img);slide.addEventListener('click',()=>open(index,slide));track.append(slide);return slide;
  });
@@ -88,7 +88,7 @@
  slides.slice(0,4).forEach(slide=>{const copy=slide.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.tabIndex=-1;copy.inert=true;copy.removeAttribute('aria-haspopup');copy.removeAttribute('aria-controls');track.append(copy);});
  document.getElementById('photo-slider-prev').addEventListener('click',()=>navigate(-1));
  document.getElementById('photo-slider-next').addEventListener('click',()=>navigate(1));
- function updatePause(){pause.innerHTML=paused?playIcon:pauseIcon;pause.setAttribute('aria-label',paused?'사진 자동 재생 시작':'사진 자동 재생 일시정지');pause.setAttribute('aria-pressed',String(paused));pause.hidden=preference.matches;}
+ function updatePause(){pause.innerHTML=paused?playIcon:pauseIcon;pause.setAttribute('aria-label',paused?'Resume photo autoplay':'Pause photo autoplay');pause.setAttribute('aria-pressed',String(paused));pause.hidden=preference.matches;}
  pause.addEventListener('click',()=>{paused=!paused;updatePause();schedule();});updatePause();
  viewport.addEventListener('scroll',()=>{stop();clearTimeout(settleTimer);settleTimer=setTimeout(settle,160);},{passive:true});viewport.addEventListener('scrollend',settle);
  carousel.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hovered=true;stop();}});

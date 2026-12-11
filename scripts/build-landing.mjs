@@ -15,9 +15,9 @@ const image='https://82startup.com/assets/og-startup-week-2027-zen-dots.jpg';
 const origin='https://82startup.com';
 // Search titles and descriptions, one per page (each description is unique and says what that page offers).
 const seo={
- index:{title:'82 Startup Week 2027 · March 15–21, San Francisco',description:'Korean founders, investors and builders meet in San Francisco, March 15–21, 2027: seven events including the 82 Startup Summit and Expo at Fort Mason Center. 한인 창업가·투자자 네트워킹 위크.'},
+ index:{title:'82 Startup Week 2027 · March 15–21, San Francisco',description:'Korean founders, investors and builders meet in San Francisco, March 15–21, 2027: seven events including the 82 Startup Summit and Expo at Fort Mason Center.'},
  schedule:{title:'Schedule · 82 Startup Week 2027 in San Francisco',description:'Day-by-day schedule of 82 Startup Week 2027: Opening Night at Salesforce Tower, the Summit and Expo at Fort Mason Center, Founders & Funders, Community Evening and the VIP After Party.'},
- speakers:{title:'Speakers · 82 Startup Week 2027',description:'82 Startup Summit speakers — 김정상 (IonQ), Edward Kim (Gusto), Cal Henderson (Slack) and Eric Kim (Good Water Capital). 새로운 관점을 여는 창업가와 빌더들의 이야기.'},
+ speakers:{title:'Speakers · 82 Startup Week 2027',description:'82 Startup Summit speakers — Jungsang Kim (IonQ), Edward Kim (Gusto), Cal Henderson (Slack) and Eric Kim (Good Water Capital). Stories from founders and builders opening new perspectives.'},
  venue:{title:'Venue · Fort Mason Center | 82 Startup Week 2027',description:'The 82 Startup Summit and Expo take place at Fort Mason Center, 2 Marina Blvd, San Francisco. Venue details, directions and an interactive 3D floor plan.'},
  tickets:{title:'Tickets · 82 Startup Week 2027',description:'Get tickets for 82 Startup Week 2027 on Luma: the Summit, free Expo registration, Opening Night, Founders & Funders, Community Evening and the VIP After Party.'},
 };
@@ -28,7 +28,7 @@ const eventLd=e=>({'@type':'Event','@id':`${origin}/#${e.id}`,name:e.title,descr
 // Structured data: the organization and site on the homepage, and the seven events wherever they are listed.
 const structured=route=>{
  const graph=[organization];
- if(route==='index')graph.push({'@type':'WebSite','@id':`${origin}/#website`,name:'82 Startup Week 2027',url:`${origin}/`,inLanguage:['ko','en'],publisher:{'@id':`${origin}/#organization`}});
+ if(route==='index')graph.push({'@type':'WebSite','@id':`${origin}/#website`,name:'82 Startup Week 2027',url:`${origin}/`,inLanguage:'en',publisher:{'@id':`${origin}/#organization`}});
  if(['index','schedule','tickets'].includes(route))graph.push(...program.events.map(eventLd));
  return JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
 };
@@ -44,7 +44,7 @@ for(const route of ['index','schedule','speakers','venue','tickets']){
  const description=escapeAttr(seo[route].description);
  html=html.replace(/<title>.*?<\/title>/,`<title>${title}</title>`).replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${description}">`);
  const url=`${origin}/${route==='index'?'':route+'.html'}`;
- const social=`<!-- social:start --><link rel="canonical" href="${url}"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta property="og:site_name" content="82 Startup Week 2027"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="82 Startup Week 2027 — March 15–21, SF Bay Area"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="82 Startup Week 2027 — March 15–21, SF Bay Area"><script type="application/ld+json">${structured(route)}</script><!-- social:end -->`;
+ const social=`<!-- social:start --><link rel="canonical" href="${url}"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:locale" content="en_US"><meta property="og:type" content="website"><meta property="og:site_name" content="82 Startup Week 2027"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="82 Startup Week 2027 — March 15–21, SF Bay Area"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="82 Startup Week 2027 — March 15–21, SF Bay Area"><script type="application/ld+json">${structured(route)}</script><!-- social:end -->`;
  html=html.replace('</head>',social+'</head>');
  if(!html.includes('fonts.googleapis.com/css2'))html=html.replace('<link rel="stylesheet" href="style.css',`<link rel="stylesheet" href="${fonts}"><link rel="stylesheet" href="style.css`);
  if(route!=='index')html=html.replace(/<script src="(?:glyph-ember-preview|event-photos|hero-glitch)\.js[^>]*><\/script>/g,'');
